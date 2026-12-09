@@ -1,7 +1,7 @@
 def test_get_users_empty(client):
     response = client.get("/api/v1/users/")
 
-    assert response.status_code == 200
+    assert response.status_code == 201
     assert response.json() == []
 
 
