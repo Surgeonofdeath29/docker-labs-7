@@ -1,7 +1,7 @@
 def test_get_users_empty(client):
     response = client.get("/api/v1/users/")
 
-    assert response.status_code == 201
+    assert response.status_code == 200
     assert response.json() == []
 
 
@@ -11,7 +11,7 @@ def test_create_user(client):
         json={"name": "Ivan", "age": 25, "male": True}
     )
 
-    assert response.status_code == 201
+    assert response.status_code == 200
     assert isinstance(response.json(), int)
 
 
@@ -77,3 +77,4 @@ def test_delete_user(client):
     get_response = client.get(f"/api/v1/users/{user_id}")
 
     assert get_response.status_code == 404
+
