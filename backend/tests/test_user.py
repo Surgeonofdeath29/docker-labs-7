@@ -77,3 +77,5 @@ def test_delete_user(client):
     get_response = client.get(f"/api/v1/users/{user_id}")
 
     assert get_response.status_code == 404
+
+
